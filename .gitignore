@@ -1,0 +1,24 @@
+.venv/
+node_modules/
+__pycache__/
+*.sqlite*
+.env*
+*.tsbuildinfo
+dist/
+
+# Local credentials and personal databases
+!.env.example
+*.db
+*.db-*
+*.pem
+*.key
+*.bak
+*.log
+*.pyc
+*.zip
+backend/data/
+backend/backups/
+frontend/public/perfume-photos/
+frontend/public/images/perfumes/
+.vscode/
+.idea/

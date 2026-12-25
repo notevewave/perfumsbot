@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root { font-family: 'DM Sans', system-ui, sans-serif; color: #272723; background: #f8f7f4; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --bg: #f8f7f4; --card: #fff; --surface: #f0efeb; --border: #e7e5e0; --text: #272723; --muted: #86857e; --accent: #8f7151; --accent-soft: #eee7de; --shadow: 0 8px 28px #2c251408; }
+:root[data-theme='dark'] { color-scheme: dark; --bg: #181a19; --card: #232624; --surface: #2a2c2a; --border: #393d39; --text: #eeeae1; --muted: #a5a79f; --accent: #c8a77f; --accent-soft: #35302b; --shadow: 0 8px 28px #080a0819; }
+* {box-sizing:border-box}body {margin:0;background:var(--bg);color:var(--text)}button,input,select {font:inherit}button {cursor:pointer}a {color:inherit}.app{max-width:940px;margin:0 auto;min-height:100dvh;padding:20px 24px 45px}.topbar{display:flex;align-items:center;justify-content:space-between}.brand-lockup{display:flex;align-items:center;gap:10px}.brand-lockup strong{font-family:Manrope,sans-serif;font-size:17px;letter-spacing:2px}.brand-lockup span{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}.theme-toggle{border:1px solid var(--border);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:21px}.hero{padding:64px 0 38px;max-width:580px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:700;display:flex;gap:8px;align-items:center}.hero h1{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,5vw,57px);line-height:1.17;letter-spacing:-2px;margin:15px 0 14px}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{font-size:14px;line-height:1.65;color:var(--muted);max-width:390px;margin:0}.search-area{display:flex;gap:10px}.search-field{height:55px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--border);border-radius:15px;display:flex;align-items:center;gap:13px;padding:0 16px;flex:1;color:var(--muted)}.search-field input,.notes-search input{background:transparent;border:0;outline:0;color:var(--text);width:100%;min-width:0;font-size:14px}.search-field button{border:0;background:transparent;color:var(--muted);display:flex;align-items:center}.filter-button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:15px;width:57px;display:grid;place-items:center}.filter-button.active{background:var(--accent-soft);border-color:var(--accent)}.section-tabs{display:flex;gap:25px;border-bottom:1px solid var(--border);margin-top:33px}.section-tabs button{color:var(--muted);display:flex;align-items:center;gap:9px;padding:14px 3px;border:0;background:transparent;border-bottom:2px solid transparent;font-size:13px;white-space:nowrap}.section-tabs button.selected{color:var(--text);font-weight:700;border-color:var(--accent)}.catalog{padding:27px 0}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 20px}.section-heading h2{font-family:Manrope,sans-serif;font-size:20px;letter-spacing:-.5px;margin:0 0 5px}.section-heading p{margin:0;color:var(--muted);font-size:12px}.sort-indicator{color:var(--muted);font-size:11px;text-align:right}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.perfume-card{text-align:left;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--card);padding:10px 10px 16px;color:var(--text);transition:transform .18s,border-color .18s,box-shadow .18s}.perfume-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow)}.bottle{aspect-ratio:1 / 1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 48% 26%,#fff 0%,#f3f0e9 60%,#e7e1d6 100%)}.bottle.image img{width:100%;height:100%;object-fit:contain;padding:12px}.bottle .cap{width:34px;height:21px;background:linear-gradient(120deg,#65584f,#262b2b 45%,#5a544d);border-radius:3px 3px 1px 1px;z-index:2}.bottle .glass{width:73px;height:96px;background:linear-gradient(100deg,#b0aea44d 0%,#9a897a70 28%,#6f7a8473 75%,#b7aca44d 100%);border:2px solid #fff9;border-radius:8px 8px 13px 13px;display:flex;align-items:center;justify-content:center;box-shadow:13px 16px 13px #322f2919}.bottle .glass-label{font-size:9px;letter-spacing:1.4px;padding:5px 3px;border:1px solid #ffffff5e;color:#fff9}.no-photo{font-size:9px;position:absolute;bottom:8px;color:#897d72}.perfume-meta{padding:13px 4px 0;display:flex;flex-direction:column;gap:6px}.perfume-brand{color:var(--accent);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px}.perfume-meta strong{font-family:Manrope,sans-serif;font-size:13px;line-height:1.36;min-height:33px}.perfume-meta>span:nth-of-type(2){color:var(--muted);font-size:11px}.card-chevron{position:absolute;right:10px;bottom:15px;color:var(--muted)}.pagination{display:flex;justify-content:center;align-items:center;gap:18px;margin:30px 0 15px}.pagination button{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);color:var(--text);padding:11px 15px;border-radius:12px;font-size:12px}.pagination button:disabled{opacity:.4;cursor:default}.pagination span{color:var(--muted);font-size:12px}.empty{text-align:center;padding:80px 12px;color:var(--muted);display:flex;align-items:center;flex-direction:column}.empty h3{margin:13px 0 3px;color:var(--text)}.empty p{font-size:13px}.error{padding:15px;color:#b44e4e;background:#ffebeb;border-radius:12px;margin-bottom:14px}.footer{margin-top:20px;padding-top:23px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);gap:10px;font-size:11px;flex-wrap:wrap}.footer a{color:var(--accent)}.filters{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:16px;margin-top:10px;box-shadow:var(--shadow)}.filters input,.filters select{padding:11px 12px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;width:100%;outline:0}.section-title{font-size:12px;font-weight:700;margin:4px 0 8px}.section-title:not(:first-child){margin-top:16px}.note-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.note-options button,.active-filters button{background:var(--accent-soft);border:1px solid transparent;padding:7px 11px;font-size:12px;border-radius:18px;color:var(--text)}.active-filters{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.backdrop{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:#0008}.sheet{background:var(--card);color:var(--text);width:min(100%,650px);padding:13px 23px 30px;max-height:91dvh;overflow:auto;border-radius:25px 25px 0 0;position:relative;box-shadow:0 -12px 50px #0002}.sheet-handle{height:4px;width:40px;background:var(--border);border-radius:6px;margin:0 auto 22px}.close-sheet{position:absolute;right:19px;top:19px;background:var(--surface);border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:var(--text)}.detail-header{display:flex;gap:20px;align-items:center;margin-bottom:22px}.detail-header>.bottle{width:170px;max-width:42%;flex-shrink:0}.detail-header h2{font-family:Manrope,sans-serif;font-size:23px;line-height:1.22;margin:8px 0}.detail-header p{color:var(--muted);font-size:12px;margin:0 0 14px}.family-pill{display:inline-block;color:var(--accent);background:var(--accent-soft);border-radius:15px;font-size:11px;padding:7px 11px}.description{font-size:13px;line-height:1.75;color:var(--muted)}.sheet h3{font-size:15px;margin:23px 0 15px}.pyramid-row{border-top:1px solid var(--border);padding:17px 0}.pyramid-heading{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:700;margin-bottom:12px}.pyramid-heading svg{color:var(--accent)}.note-tags{display:flex;gap:8px;flex-wrap:wrap}.note-tags button{display:flex;gap:6px;align-items:center;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:9px 12px;font-size:12px}.note-tags button:hover{border-color:var(--accent)}.source{margin-top:15px;font-size:11px;color:var(--muted)}.source a{color:var(--accent)}.coming-soon{display:flex;gap:9px;align-items:center;background:var(--accent-soft);color:var(--accent);padding:14px;border-radius:12px;font-size:12px;margin:17px 0 0}.notes-search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:13px;margin-bottom:12px}.notes-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.notes-list button{display:flex;text-align:left;align-items:center;gap:11px;padding:11px;background:var(--card);border:1px solid var(--border);border-radius:13px;color:var(--text)}.note-symbol{background:var(--accent-soft);color:var(--accent);border-radius:11px;padding:11px;display:grid;place-items:center}.notes-list button>div:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.notes-list strong{font-size:12px}.notes-list small{font-size:10px;color:var(--muted)}.notes-list svg:last-child{color:var(--muted)}.note-hero{display:flex;flex-direction:column;align-items:center;padding:15px 0 12px}.note-hero>div{width:90px;height:90px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:19px}.note-hero>span{font-size:10px;color:var(--accent);letter-spacing:2px}.note-hero h2{font-family:Manrope,sans-serif;font-size:29px;margin:9px 0}.note-hero p{font-size:12px;color:var(--muted);margin:0}.note-sheet>h3{margin-top:18px}.show-perfumes{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;padding:13px;border-radius:12px;background:var(--accent);color:#fff;border:0;margin-top:25px}.muted{color:var(--muted);font-size:12px}
+@media(max-width:650px){.app{padding:17px 16px 30px}.hero{padding:43px 0 27px}.hero h1{letter-spacing:-1.4px}.hero p{font-size:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.perfume-card{border-radius:14px;padding:8px 8px 13px}.perfume-meta{padding-top:11px}.section-tabs{gap:18px;margin-top:26px}.section-tabs button{font-size:12px}.sort-indicator{max-width:105px;line-height:1.4}.section-heading h2{font-size:18px}.notes-list{grid-template-columns:1fr}.sheet{padding:13px 18px 26px}.detail-header>.bottle{width:140px}.detail-header h2{font-size:19px}}
+
+/* v0.2: every approved third-party photo keeps an accessible source credit */
+.perfume-card-wrap{min-width:0;display:flex;flex-direction:column;gap:5px}
+.perfume-card-wrap>.perfume-card{width:100%;flex:1}
+.photo-credit{padding:0 7px;font-size:9px;line-height:1.45;color:var(--muted);text-decoration:underline;text-decoration-color:var(--border);overflow-wrap:anywhere}
+.photo-credit:hover{color:var(--accent)}
+
+/* v0.3 — filters, personal profile, favorites and fragrance journal */
+.main-tabs{gap:20px;flex-wrap:wrap}
+.main-tabs .nav-count{font-size:9px;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:10px}
+.section-heading{align-items:flex-end}
+.sort-control{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}
+.sort-control select{max-width:170px;padding:9px 10px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:11px}
+.filter-button{position:relative}
+.filter-button span{position:absolute;right:-5px;top:-5px;min-width:17px;height:17px;display:grid;place-items:center;border-radius:20px;background:var(--accent);color:#fff;font-size:9px}
+.filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.filter-grid label{display:flex;flex-direction:column;gap:7px;min-width:0}
+.filter-note-title{margin-top:17px}
+.filter-note-search{margin-top:0}
+.note-options button.chosen{background:var(--accent);color:#fff}
+.filter-actions{display:flex;justify-content:space-between;gap:10px;margin-top:17px}
+.filter-actions>button:first-child{border:0;background:transparent;color:var(--muted);font-size:11px}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;background:var(--accent);color:#fff;padding:11px 15px;font-size:12px;font-weight:700}
+.primary-button:disabled{opacity:.45;cursor:not-allowed}
+.perfume-card-wrap{position:relative;min-width:0;display:flex;flex-direction:column;gap:0}
+.perfume-card-wrap>.perfume-card{width:100%;height:100%}
+.card-favorite{position:absolute;right:17px;top:17px;width:34px;height:34px;border:1px solid #ffffff88;border-radius:50%;display:grid;place-items:center;background:#171713b8;color:#fff;backdrop-filter:blur(8px);z-index:2}
+.card-favorite.is-favorite{color:#f0c4b6;background:#36201dbb;border-color:#b77c6b}
+.detail-rating{display:flex;align-items:center;gap:5px;margin-top:12px;color:var(--accent);font-size:12px;font-weight:700}
+.detail-rating small{font-size:10px;color:var(--muted);font-weight:400}
+.detail-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:5px 0 20px}
+.detail-actions>button,.detail-actions>label{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 13px;font-size:11px}
+.detail-actions>button.saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.detail-actions label select{border:0;background:transparent;color:var(--text);font-size:11px;outline:0;max-width:180px}
+.note-tags button{padding:6px 9px 6px 6px}
+.note-tags button img{width:27px;height:27px;object-fit:cover;border-radius:50%;background:var(--surface)}
+.note-thumb{width:43px;height:43px;object-fit:cover;border-radius:11px;flex-shrink:0;background:var(--accent-soft)}
+.note-hero .note-detail-image{width:130px;height:130px;object-fit:cover;border-radius:18px;margin:0 0 17px;background:var(--surface);box-shadow:var(--shadow)}
+.note-hero>div{overflow:hidden}
+.related-perfumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.related-perfumes button{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px;color:var(--text)}
+.related-perfumes .bottle{width:48px;flex-shrink:0}
+.related-perfumes button>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.related-perfumes strong{font-size:10px;line-height:1.3}
+.related-perfumes small{font-size:9px;color:var(--muted)}
+.journal-form{margin-top:24px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.journal-form-title{display:flex;align-items:center;gap:10px;margin-bottom:13px;color:var(--accent)}
+.journal-form-title>div{display:flex;flex-direction:column;gap:3px}
+.journal-form-title strong{font-size:13px;color:var(--text)}
+.journal-form-title small{font-size:10px;color:var(--muted)}
+.journal-form textarea{width:100%;resize:vertical;min-height:90px;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font:inherit;font-size:12px;outline:0}
+.journal-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.journal-form-grid label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:10px}
+.journal-form-grid select,.journal-form-grid input{min-width:0;width:100%;padding:9px 8px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:11px}
+.save-journal{width:100%;margin-top:13px}
+.inline-message{font-size:11px;color:var(--accent);padding:9px 0}
+.profile-heading{display:flex;align-items:center;gap:15px;margin:6px 0 23px}
+.profile-avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.profile-heading h2{font-family:Manrope,sans-serif;font-size:25px;margin:4px 0}
+.profile-heading p{font-size:11px;color:var(--muted);margin:0}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:23px}
+.profile-stats>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px;background:var(--card);border:1px solid var(--border);border-radius:13px;color:var(--accent)}
+.profile-stats strong{font-family:Manrope,sans-serif;font-size:23px;color:var(--text)}
+.profile-stats span{font-size:10px;color:var(--muted)}
+.profile-tabs{display:flex;gap:7px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.profile-tabs button{padding:11px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-size:11px}
+.profile-tabs button.selected{color:var(--text);border-color:var(--accent);font-weight:700}
+.collection-hint,.local-profile-note{font-size:11px;line-height:1.6;color:var(--muted);padding:11px 13px;background:var(--surface);border-radius:11px;margin:0 0 14px}
+.local-profile-note{margin-top:22px;margin-bottom:0}
+.profile-list{display:flex;flex-direction:column;gap:8px}
+.profile-list-item{display:flex;align-items:center;gap:8px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.profile-list-open{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--text)}
+.profile-list-open>.bottle{width:54px;flex-shrink:0}
+.profile-list-open>span{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.profile-list-open strong{font-size:12px}
+.profile-list-open small{font-size:10px;color:var(--muted)}
+.icon-action{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:10px}
+.journal-list{display:flex;flex-direction:column;gap:12px}
+.journal-entry{padding:14px;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.journal-entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.journal-entry-head>button:first-child{display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;border:0;background:transparent;color:var(--text)}
+.journal-entry-head .bottle{width:52px;flex-shrink:0}
+.journal-entry-head>button:first-child span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.journal-entry-head strong{font-size:12px}
+.journal-entry-head small{font-size:10px;color:var(--muted)}
+.journal-entry>p{font-size:12px;line-height:1.6;color:var(--text);white-space:pre-wrap;margin:13px 0}
+.journal-badges{display:flex;flex-wrap:wrap;gap:6px}
+.journal-badges span{display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:9px}
+.empty.compact{padding:35px 10px}
+@media(max-width:700px){
+  .main-tabs{gap:11px;justify-content:space-between}
+  .main-tabs button{gap:6px;font-size:11px;padding-left:1px;padding-right:1px}
+  .filter-grid{grid-template-columns:1fr}
+  .sort-control{align-items:flex-end;flex-direction:column;gap:4px}
+  .sort-control select{max-width:145px}
+  .journal-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .related-perfumes{grid-template-columns:1fr}
+}
+
+/* v0.4: multi-note search, similar perfumes and editable journal entries */
+.note-match-control{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font-size:11px}
+.note-match-control select{padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit}
+.selected-note-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.selected-note-chips button{display:flex;align-items:center;gap:5px;border:1px solid var(--accent);border-radius:20px;background:var(--accent-soft);color:var(--accent);padding:6px 9px;font-size:10px}
+.similar-section{margin:24px 0;padding:17px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.similar-heading h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}
+.similar-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.similar-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.similar-list>button{display:flex;align-items:center;gap:10px;width:100%;padding:9px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);text-align:left}
+.similar-list .bottle{width:48px;flex-shrink:0}
+.similar-list>button>span:not(.similar-rank){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.similar-list strong{font-size:11px}
+.similar-list small{font-size:9px;color:var(--muted);line-height:1.4}
+.similar-disclaimer{margin:12px 0 0;color:var(--muted);font-size:9px;line-height:1.5}
+.journal-entry-actions{display:flex;gap:5px;flex-shrink:0}
+.cancel-journal-edit{display:block;width:100%;margin-top:8px;padding:9px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-size:11px}
+
+
+/* Beta 0.3: concentration order and separate full similar-results panel */
+.similar-rank{width:24px;min-width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800}
+.show-all-similar{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:12px;font-weight:700}
+.show-all-similar:hover{border-color:var(--accent);color:var(--accent)}
+.similar-backdrop{z-index:30;align-items:center;padding:20px}
+.similar-sheet{width:min(100%,760px);max-height:88dvh;border-radius:22px;padding:22px 24px 28px}
+.similar-sheet h2{font-family:Manrope,sans-serif;font-size:22px;margin:10px 0 5px}
+.similar-sheet>.muted{margin:0 0 12px}
+.similar-sheet .similar-list{max-height:62dvh;overflow:auto;padding-right:3px}
+@media(max-width:650px){.similar-backdrop{padding:10px}.similar-sheet{width:100%;max-height:92dvh;border-radius:20px;padding:18px 15px 24px}.similar-sheet .similar-list{max-height:68dvh}}
+
+/* Center verified standalone bottle photographs on a consistent white frame. */
+.bottle.image.bottle-white {
+  background: #fff;
+}
+
+.bottle.image.bottle-white img {
+  padding: 10%;
+}
+
+/* Keep the original Bogner product photo and show its bottle crop in the catalog. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2755-8feb56ab868d.jpg'] {
+  position: absolute;
+  width: 175.94502%;
+  height: 175.94502%;
+  left: -9.10653%;
+  top: -56.25430%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(37.65625% 55.00000%
+    16.87500% 22.18750%);
+}
+
+/* Match the white frame on packshots with a uniform light backdrop. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/477-ba069705dc68.jpg'] { filter: brightness(105%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/406-58c0280a67fd.jpg'] { filter: brightness(102%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4225-c1314c7e09e6.jpg'] { filter: brightness(102%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1833-2e5959ae0ff7.jpg'] { filter: brightness(106%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2754-6026d17060a5.jpg'] { filter: brightness(104%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1615-6b58c40df538.jpg'] { filter: brightness(110%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1618-9cc0ce7a868e.jpg'] { filter: brightness(106%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2843-ae6a9a8c99eb.jpg'] { filter: brightness(104%); }
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2324-c5814aa4227d.jpg'] { filter: brightness(103%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2767-27068ae165b8.jpg'] { filter: brightness(106%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2871-6ff777307f7e.jpg'] { filter: brightness(103%); }
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3119-b7eb5a255d8a.jpg'] { filter: brightness(103%); }
+
+/* Keep the original product photo and show its bottle crop in the catalog. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2741-edaa16734a75.jpg'] {
+  position: absolute;
+  width: 62.17617%;
+  height: 82.90155%;
+  left: 5.75130%;
+  top: 8.54922%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(1.75000% 3.66667%
+    1.75000% 46.00000%);
+}
+
+/* Keep the original product photo and show its bottle crop in the catalog. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3506-621ea575d245.jpg'] {
+  position: absolute;
+  width: 103.00429%;
+  height: 108.15451%;
+  left: 24.07725%;
+  top: 2.44635%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(6.98413% 49.66667%
+    19.04762% 0.00000%);
+}
+
+/* Keep the original product photo and show its bottle crop in the catalog. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3794-d5143a360aa0.jpg'] {
+  position: absolute;
+  width: 63.15789%;
+  height: 84.21053%;
+  left: 30.84211%;
+  top: 6.00000%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(4.75000% 52.33333%
+    0.25000% 13.00000%);
+}
+
+/* Keep the original product photo and show its bottle crop in the catalog. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4575-0b5eb8550beb.avif'] {
+  position: absolute;
+  width: 69.93007%;
+  height: 93.24009%;
+  left: -5.10490%;
+  top: -2.12121%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(13.00000% 2.13333%
+    1.20000% 59.73333%);
+}
+
+/* Keep the original product photo and show its bottle crop in the catalog. */
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4850-5f2072ccedf2.jpg'] {
+  position: absolute;
+  width: 60.00000%;
+  height: 80.00000%;
+  left: 6.80000%;
+  top: 10.00000%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(0.00000% 0.00000%
+    0.00000% 44.00000%);
+}
+/* Show the bottle alone where the original includes a separate box. */
+
+.bottle.image.bottle-white img[src='/perfume-photos/missing-763.webp'] {
+  position: absolute;
+  width: 106.66667%;
+  height: 106.66667%;
+  left: -32.80000%;
+  top: -11.86667%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(20.50000% 1.50000%
+    4.50000% 56.75000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/catalog-2246-2730001210.webp'] {
+  position: absolute;
+  width: 132.71889%;
+  height: 132.71889%;
+  left: -62.81106%;
+  top: -33.50230%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(32.77778% 2.50000%
+    6.94444% 72.50000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/1243.jpg'] {
+  position: absolute;
+  width: 105.26316%;
+  height: 105.26316%;
+  left: 27.36842%;
+  top: -7.19298%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(16.33333% 57.00000%
+    7.66667% 0.00000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/catalog-3657-6762c886f7.webp'] {
+  position: absolute;
+  width: 104.13408%;
+  height: 96.53631%;
+  left: -28.21229%;
+  top: -4.30168%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(14.81481% 2.57511%
+    2.31481% 52.78970%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/catalog-3769-e57153351d.webp'] {
+  position: absolute;
+  width: 87.05882%;
+  height: 89.01961%;
+  left: -16.66667%;
+  top: 0.98039%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(10.13216% 0.00000%
+    0.00000% 53.15315%);
+}
+.bottle.image.bottle-white img[src='/perfume-photos/catalog-2714-7fd3793ccb.webp'] { filter: brightness(109%); }
+.bottle.image.bottle-white img[src='/perfume-photos/catalog-4866-558724e1e5.png'] { filter: brightness(104%); }
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2023-88a9a4999b16.png'] {
+  position: absolute;
+  width: 144.63277%;
+  height: 144.63277%;
+  left: -2.09040%;
+  top: -41.29944%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(35.46875% 51.25000%
+    9.21875% 23.28125%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2281-6b3c3205b0a4.jpg'] {
+  position: absolute;
+  width: 145.62002%;
+  height: 145.62002%;
+  left: 20.42093%;
+  top: -30.68259%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(27.93750% 59.37500%
+    17.12500% 0.00000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2331-9ebf4e9662d7.jpg'] {
+  position: absolute;
+  width: 85.79186%;
+  height: 84.70588%;
+  left: -18.05430%;
+  top: 5.65611%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(5.12821% 2.53165%
+    0.42735% 61.18143%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2866-de90b41e389a.jpg'] {
+  position: absolute;
+  width: 118.04444%;
+  height: 82.66667%;
+  left: -31.15556%;
+  top: 8.57778%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(1.72043% 11.89759%
+    1.50538% 49.39759%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2952-cc36105d8634.jpg'] {
+  position: absolute;
+  width: 120.30075%;
+  height: 120.30075%;
+  left: -41.12782%;
+  top: -11.80451%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(18.12500% 7.25000%
+    15.37500% 58.75000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3241-555fa63606d0.jpg'] {
+  position: absolute;
+  width: 87.25275%;
+  height: 116.37363%;
+  left: 23.24176%;
+  top: 4.72527%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(4.53258% 52.77078%
+    26.72332% 14.10579%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3509-442eb688b347.jpg'] {
+  position: absolute;
+  width: 118.54785%;
+  height: 133.86139%;
+  left: 29.00990%;
+  top: -38.58086%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(36.29191% 67.48330%
+    3.94477% 2.89532%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4053-776013ad3f0d.jpg'] {
+  position: absolute;
+  width: 80.00000%;
+  height: 80.00000%;
+  left: 9.93333%;
+  top: 10.00000%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(0.00000% 28.66667%
+    0.00000% 28.83333%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4287-253ae172a20c.jpg'] {
+  position: absolute;
+  width: 221.53846%;
+  height: 221.53846%;
+  left: 3.41538%;
+  top: -98.92308%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(49.16667% 69.61111%
+    14.72222% 11.66667%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4366-77554bec15a4.jpg'] {
+  position: absolute;
+  width: 97.03504%;
+  height: 97.03504%;
+  left: 1.05121%;
+  top: 0.08086%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(10.22222% 27.77778%
+    7.33333% 28.66667%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4734-9672aae3f9c2.jpg'] {
+  position: absolute;
+  width: 192.48120%;
+  height: 128.42105%;
+  left: -46.99248%;
+  top: -17.21805%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(21.19438% 42.03125%
+    16.51054% 42.81250%);
+}
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1686-4d9188444938.jpg'] {
+  position: absolute;
+  width: 81.35593%;
+  height: 108.47458%;
+  left: 11.52542%;
+  top: -0.50847%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(9.68750% 28.58333%
+    16.56250% 23.16667%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1935-6d251db0311e.jpg'] {
+  position: absolute;
+  width: 84.21053%;
+  height: 84.21053%;
+  left: 9.51880%;
+  top: 8.79699%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(1.42857% 23.85714%
+    3.57143% 20.00000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3126-730a62fcbfa0.jpg'] {
+  position: absolute;
+  width: 177.12177%;
+  height: 92.98893%;
+  left: -38.92989%;
+  top: 4.39114%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(6.03175% 39.58333%
+    7.93651% 40.00000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3165-c6f8c82e4bdf.jpg'] {
+  position: absolute;
+  width: 126.41975%;
+  height: 126.41975%;
+  left: -48.76543%;
+  top: -0.74074%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(8.49609% 5.07812%
+    28.22266% 61.32812%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3640-4bb507c3b44b.png'] {
+  position: absolute;
+  width: 142.69231%;
+  height: 126.15385%;
+  left: -14.13462%;
+  top: -2.30769%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(9.75610% 34.50135%
+    26.82927% 24.39353%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3920-13bec01b50ab.jpg'] {
+  position: absolute;
+  width: 57.45763%;
+  height: 84.74576%;
+  left: 34.91525%;
+  top: 7.96610%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(2.40000% 49.85251%
+    3.20000% 2.35988%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4573-288e44db2340.jpg'] {
+  position: absolute;
+  width: 183.78378%;
+  height: 145.94595%;
+  left: -53.51351%;
+  top: -24.05405%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(23.33333% 32.20588%
+    21.85185% 44.85294%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4878-5d0d25cd0fac.jpg'] {
+  position: absolute;
+  width: 107.27969%;
+  height: 91.95402%;
+  left: -23.86973%;
+  top: 2.33716%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(8.33333% 17.85714%
+    4.66667% 55.57143%);
+}
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1564-820882d0e323.jpg'] {
+  position: absolute;
+  width: 183.45865%;
+  height: 120.30075%;
+  left: -51.35338%;
+  top: -20.67669%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(35.40984% 51.00000%, 38.36066% 40.00000%, 44.91803% 33.50000%, 52.78689% 29.50000%, 59.67213% 30.50000%, 67.54098% 35.00000%, 72.13115% 44.50000%, 74.75410% 56.00000%, 74.75410% 65.50000%, 71.47541% 74.50000%, 65.90164% 82.00000%, 60.65574% 86.50000%, 51.80328% 87.50000%, 44.59016% 84.00000%, 39.67213% 78.00000%, 36.39344% 69.00000%, 34.75410% 60.00000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2316-580c458d538e.webp'] {
+  position: absolute;
+  width: 94.86121%;
+  height: 94.86121%;
+  left: 1.74377%;
+  top: 0.88968%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(9.60384% 29.77191% 6.06242% 31.51261%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3736-750c58e653a0.jpg'] {
+  position: absolute;
+  width: 131.81300%;
+  height: 98.88255%;
+  left: -21.33409%;
+  top: 5.53022%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: inset(4.52030% 34.67128% 14.57565% 42.90657%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4035-de7bd77b9288.jpg'] {
+  position: absolute;
+  width: 141.65333%;
+  height: 106.24000%;
+  left: -1.94667%;
+  top: -14.96000%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(30.12048% 31.72691%, 31.77711% 26.10442%, 34.63855% 24.49799%, 39.15663% 24.49799%, 42.16867% 26.90763%, 43.82530% 31.12450%, 43.82530% 35.34137%, 42.01807% 38.55422%, 43.07229% 40.96386%, 43.22289% 44.97992%, 41.86747% 45.18072%, 41.71687% 54.81928%, 43.07229% 59.23695%, 43.22289% 69.27711%, 43.07229% 95.98394%, 41.86747% 97.99197%, 31.92771% 97.99197%, 30.42169% 96.18474%, 30.27108% 63.25301%, 30.72289% 59.03614%, 32.37952% 55.42169%, 32.37952% 45.18072%, 30.87349% 43.77510%, 30.87349% 40.96386%, 32.22892% 38.95582%, 30.42169% 34.73896%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4890-6979b8cad71d.jpg'] {
+  position: absolute;
+  width: 116.36364%;
+  height: 116.36364%;
+  left: -34.77922%;
+  top: -13.27273%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(60.17857% 22.67857%, 61.42857% 21.42857%, 85.17857% 21.42857%, 86.25000% 22.32143%, 86.42857% 44.28571%, 93.57143% 44.46429%, 94.82143% 45.35714%, 94.82143% 85.71429%, 93.92857% 87.50000%, 52.67857% 87.50000%, 51.07143% 86.42857%, 51.07143% 45.35714%, 52.32143% 44.46429%, 60.17857% 44.28571%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/4990-b150e96491a0.webp'] {
+  position: absolute;
+  width: 163.84000%;
+  height: 163.84000%;
+  left: -55.47200%;
+  top: -39.92000%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(50.07812% 33.12500%, 51.09375% 32.03125%, 56.56250% 31.25000%, 77.81250% 31.48438%, 78.28125% 32.42188%, 78.51562% 42.57812%, 78.67188% 43.82812%, 78.51562% 44.92188%, 78.04688% 50.85938%, 78.20312% 75.31250%, 77.81250% 76.56250%, 76.95312% 77.10938%, 60.23438% 78.20312%, 56.40625% 77.57812%, 53.35938% 76.48438%, 52.18750% 75.00000%, 51.01562% 70.54688%, 50.54688% 67.81250%, 50.39062% 51.56250%, 50.15625% 48.20312%, 50.07812% 46.01562%, 50.62500% 44.53125%, 50.23438% 42.57812%);
+}
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2396-89c5e7bbb0d6.jpg'] {
+  position: absolute;
+  width: 79.76812%;
+  height: 90.66667%;
+  left: -4.26087%;
+  top: 0.02899%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(48.25581% 15.34527%, 51.16279% 13.55499%, 63.95349% 12.78772%, 82.84884% 12.53197%, 87.20930% 13.81074%, 88.66279% 18.41432%, 88.08140% 20.46036%, 83.72093% 21.22762%, 80.52326% 24.04092%, 80.81395% 26.59847%, 85.17442% 29.66752%, 90.98837% 32.48082%, 91.86047% 38.10742%, 91.86047% 92.83887%, 89.82558% 94.62916%, 78.19767% 96.67519%, 46.22093% 95.14066%, 44.18605% 92.83887%, 44.18605% 34.52685%, 46.51163% 32.22506%, 55.81395% 30.17903%, 58.13953% 26.59847%, 57.84884% 23.01790%, 51.74419% 20.97187%, 49.12791% 19.94885%);
+}
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2572-6e6880a1de4f.jpg'] {
+  position: absolute;
+  width: 262.00000%;
+  height: 262.00000%;
+  left: -52.00000%;
+  top: -79.33333%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(36.89567% 37.40458%, 37.65903% 35.87786%, 40.71247% 35.87786%, 41.73028% 37.15013%, 41.73028% 61.06870%, 40.96692% 62.34097%, 37.15013% 62.34097%, 36.38677% 61.32316%, 36.38677% 38.16794%);
+}
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2514-62661ae889b8.jpg'] {
+  position: absolute;
+  width: 103.74640%;
+  height: 103.74640%;
+  left: -1.18156%;
+  top: -1.98847%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(44.22222% 11.55556%, 54.88889% 11.55556%, 57.33333% 12.88889%, 59.11111% 15.33333%, 60.00000% 18.44444%, 60.00000% 39.11111%, 58.22222% 39.33333%, 58.66667% 41.11111%, 61.11111% 43.11111%, 62.22222% 45.77778%, 62.88889% 48.00000%, 62.66667% 62.66667%, 62.44444% 80.00000%, 62.00000% 84.44444%, 60.44444% 86.66667%, 57.33333% 88.00000%, 52.44444% 88.66667%, 44.00000% 88.44444%, 39.55556% 87.55556%, 37.33333% 85.77778%, 36.22222% 84.00000%, 35.77778% 80.66667%, 36.00000% 62.88889%, 36.22222% 47.33333%, 37.11111% 44.44444%, 39.77778% 41.77778%, 40.22222% 39.33333%, 38.66667% 39.11111%, 38.88889% 18.44444%, 39.33333% 16.00000%, 40.66667% 13.55556%, 42.22222% 12.44444%);
+}
+
+/* Reviewed fragrance bottle crops */
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/1506-076d48c60edb.jpg'] {
+  position: absolute;
+  width: 69.35961%;
+  height: 80.39409%;
+  left: 14.96552%;
+  top: 9.76355%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(43.86364% 0.29412%, 56.81818% 0.29412%, 59.88636% 0.58824%, 61.36364% 1.27451%, 61.93182% 2.25490%, 61.93182% 18.92157%, 61.36364% 20.19608%, 60.22727% 20.49020%, 60.22727% 24.50980%, 74.54545% 25.19608%, 77.27273% 25.29412%, 78.63636% 25.78431%, 79.20455% 26.86275%, 79.31818% 32.54902%, 79.09091% 62.94118%, 78.97727% 89.80392%, 78.75000% 96.47059%, 77.95455% 98.62745%, 76.70455% 99.50980%, 24.65909% 99.80392%, 23.29545% 99.31373%, 22.38636% 98.52941%, 21.93182% 96.86275%, 21.70455% 93.43137%, 21.36364% 69.41176%, 21.81818% 38.03922%, 21.81818% 28.03922%, 22.27273% 26.76471%, 23.06818% 25.98039%, 25.00000% 25.39216%, 40.68182% 24.60784%, 40.56818% 20.39216%, 39.54545% 20.09804%, 38.86364% 19.11765%, 38.75000% 15.58824%, 38.75000% 2.35294%, 39.54545% 1.27451%, 41.13636% 0.68627%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/2414-cedef34c186e.jpg'] {
+  position: absolute;
+  width: 86.83853%;
+  height: 86.83853%;
+  left: 6.63501%;
+  top: 7.50339%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(38.62500% 3.62500%, 42.12500% 2.87500%, 46.12500% 3.37500%, 49.50000% 5.87500%, 51.37500% 5.75000%, 54.37500% 3.50000%, 57.87500% 2.87500%, 61.37500% 3.62500%, 64.87500% 6.12500%, 66.12500% 8.00000%, 67.87500% 13.37500%, 65.12500% 18.75000%, 63.37500% 19.62500%, 61.87500% 19.62500%, 61.62500% 31.12500%, 77.00000% 32.00000%, 80.12500% 32.50000%, 81.00000% 33.50000%, 81.00000% 94.00000%, 80.50000% 94.87500%, 19.75000% 95.00000%, 18.87500% 94.25000%, 19.00000% 34.75000%, 19.37500% 33.25000%, 20.62500% 32.50000%, 34.75000% 31.62500%, 38.12500% 31.12500%, 38.12500% 19.62500%, 34.87500% 19.50000%, 34.00000% 18.62500%, 31.50000% 13.62500%, 33.25000% 9.25000%, 35.00000% 6.75000%);
+}
+
+.bottle.image.bottle-white img[src='/perfume-photos/white-bottle/3004-77679a4bde4c.jpg'] {
+  position: absolute;
+  width: 80.00000%;
+  height: 80.00000%;
+  left: 10.05000%;
+  top: 10.00000%;
+  object-fit: fill;
+  padding: 0;
+  clip-path: polygon(44.25000% 0.12500%, 57.00000% 0.12500%, 59.25000% 0.62500%, 59.50000% 5.50000%, 59.75000% 27.25000%, 60.00000% 27.75000%, 63.75000% 28.37500%, 65.37500% 28.75000%, 66.50000% 29.87500%, 66.75000% 54.25000%, 67.25000% 98.00000%, 66.00000% 99.25000%, 64.25000% 99.75000%, 35.62500% 100.00000%, 34.12500% 99.12500%, 33.25000% 98.50000%, 33.00000% 69.25000%, 32.87500% 31.25000%, 33.00000% 29.87500%, 33.62500% 29.12500%, 35.25000% 28.62500%, 42.00000% 27.87500%, 42.25000% 27.37500%, 42.50000% 1.12500%);
+}
+
+.perfume-card > .bottle.image,
+.detail-header > .bottle.image {
+  background: #fff;
+  outline: 1px solid #d2cec7;
+  outline-offset: -1px;
+  box-shadow: 0 1px 3px #221e1810;
+}
+
+.catalog-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
